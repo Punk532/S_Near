@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Sasa</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #0d0014;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+    }
+
+    /* Botão */
+    #btn {
+        padding: 20px 40px;
+        font-size: 30px;
+        background: #7a00ff;
+        color: white;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 0 20px #7a00ff;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    #btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 40px #b300ff;
+    }
+
+    #conteudo {
+        display: none;
+    }
+
+    /* Frases se movendo */
+    .love {
+        position: absolute;
+        color: #c000ff;
+        font-weight: bold;
+        text-shadow: 0 0 20px #c000ff;
+        animation: mover 3s linear infinite;
+        white-space: nowrap;
+        z-index: 10;
+    }
+
+    @keyframes mover {
+        0% {
+            transform: translate(0, 0);
+            opacity: 0.3;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            transform: translate(50px, 60px);
+            opacity: 0.3;
+        }
+    }
+
+    /* Rodapé */
+    .rodape {
+        position: fixed;
+        bottom: 10px;
+        width: 100%;
+        text-align: center;
+        font-size: 20px;
+        color: #a200ff;
+        text-shadow: 0 0 10px #a200ff;
+        z-index: 5;
+    }
+</style>
+
+</head>
+<body>
+
+<button id="btn">APERTE</button>
+
+<div id="conteudo">
+    <audio id="music" loop>
+        <source src="musica.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="rodape">By near — Para: Sasa 💜</div>
+</div>
+
+<script>
+    const botao = document.getElementById("btn");
+    const conteudo = document.getElementById("conteudo");
+    const music = document.getElementById("music");
+
+    botao.onclick = () => {
+        botao.style.display = "none";
+        conteudo.style.display = "block";
+        music.play();
+
+        // Gera vários textos em movimento
+        setInterval(() => {
+            const texto = document.createElement("div");
+            texto.className = "love";
+            texto.innerText = "eu te amo";
+
+            // Tamanho aleatório para criar efeito bonito
+            texto.style.fontSize = (20 + Math.random() * 40) + "px";
+
+            // Posição aleatória
+            texto.style.top = Math.random() * 100 + "%";
+            texto.style.left = Math.random() * 100 + "%";
+
+            document.body.appendChild(texto);
+
+            // remove depois
+            setTimeout(() => texto.remove(), 3000);
+        }, 150);
+    };
+</script>
+
+</body>
+</html>
